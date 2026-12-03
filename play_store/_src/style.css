@@ -1,0 +1,339 @@
+/* Shared Play Store screenshot styles for QR 4 Emergency (Nayak).
+   Each screen renders to 1080x1920. The feature graphic overrides to 1024x500. */
+
+:root {
+  --brand-a: #F26066;
+  --brand:   #E51E25;
+  --brand-d: #B71218;
+  --amber:   #FFB547;
+  --orange:  #E56B1A;
+  --ink:     #0B0F1C;
+  --ink-2:   #4B5563;
+  --ink-3:   #9CA3AF;
+  --surface: #F6F7FB;
+  --hair:    rgba(0,0,0,.10);
+  --green:   #10B981;
+  --blue:    #3B82F6;
+  --violet:  #8B5CF6;
+  --red:     #EF4444;
+}
+
+* { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  width: 1080px;
+  height: 1920px;
+  color: #fff;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 55% at 50% 0%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 60%),
+    radial-gradient(45% 35% at 85% 95%, rgba(0,0,0,.32) 0%, rgba(0,0,0,0) 70%),
+    linear-gradient(140deg, var(--brand-a) 0%, var(--brand) 50%, var(--brand-d) 100%);
+}
+
+/* ---------- Page layout ---------- */
+
+.page {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  padding: 72px 72px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.caption {
+  text-align: center;
+  padding: 0 24px;
+}
+.kicker {
+  display: inline-block;
+  padding: 10px 20px;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 999px;
+  font-size: 22px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  color: #FFE9A6;
+  text-transform: uppercase;
+}
+.headline {
+  margin: 28px 0 14px;
+  font-size: 92px;
+  line-height: 1.02;
+  letter-spacing: -2px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 6px 24px rgba(0,0,0,.18);
+}
+.sub {
+  font-size: 32px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: rgba(255,255,255,.92);
+}
+
+/* ---------- Phone frame ---------- */
+
+.phone-wrap {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0;
+}
+.phone {
+  position: relative;
+  width: 720px;
+  height: 1460px;
+  border-radius: 72px;
+  background: #111;
+  padding: 18px;
+  box-shadow:
+    0 60px 90px rgba(0,0,0,.35),
+    0 0 0 2px rgba(255,255,255,.08) inset,
+    0 2px 0 rgba(255,255,255,.08) inset;
+  margin-bottom: -40px; /* let the phone bleed off the bottom edge */
+}
+.phone::before {
+  /* side rail glint */
+  content: "";
+  position: absolute;
+  top: 70px;
+  bottom: 70px;
+  left: 2px;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 30%, rgba(255,255,255,.08) 70%, rgba(255,255,255,0));
+}
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #F1F3F6;
+  border-radius: 56px;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 22px;
+}
+.notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 36px;
+  background: #0b0b0b;
+  border-radius: 24px;
+  z-index: 50;
+  box-shadow: 0 2px 0 rgba(255,255,255,.04) inset;
+}
+
+/* ---------- Status bar ---------- */
+.statusbar {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 44px 0 40px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  position: relative;
+  z-index: 10;
+}
+.statusbar.light { color: var(--ink); }
+.statusbar .icons { display: flex; gap: 8px; align-items: center; }
+.statusbar .icons svg { width: 22px; height: 22px; }
+
+/* ---------- Brand header (used on Home / My QR / History / Profile) ---------- */
+.brand-header {
+  background: linear-gradient(140deg, #F26066 0%, #E51E25 55%, #B71218 100%);
+  padding: 0 24px 22px;
+  position: relative;
+}
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 4px;
+}
+.logo-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 999px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  position: relative;
+  flex: 0 0 auto;
+}
+.logo-circle .mini-badge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  border: 2px solid #fff;
+  display: grid;
+  place-items: center;
+}
+.logo-circle .mini-badge svg { width: 14px; height: 14px; }
+.wordmark { color: #fff; }
+.wordmark .t1 { font-size: 34px; font-weight: 900; letter-spacing: -0.5px; line-height: 1; }
+.wordmark .t2 { font-size: 18px; font-weight: 700; letter-spacing: 1.6px; opacity: .9; margin-top: 6px; }
+
+/* ---------- White card surfaces ---------- */
+.white-block { background: #fff; padding: 20px 0; }
+.block-title {
+  padding: 0 24px;
+  font-weight: 800;
+  font-size: 26px;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+}
+.block-sub { padding: 6px 24px 0; font-size: 18px; color: var(--ink-3); font-weight: 600; letter-spacing: 1.4px; }
+
+/* ---------- Deal card ---------- */
+.deal {
+  margin: 14px 24px 0;
+  padding: 24px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, #E51E25, #B71218);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+}
+.deal-left { flex: 1; }
+.deal-chips { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.chip {
+  background: #fff;
+  color: var(--brand);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+}
+.deal-save { font-size: 16px; font-weight: 800; letter-spacing: 0.4px; }
+.deal-title { font-size: 26px; font-weight: 900; margin-top: 10px; letter-spacing: -0.3px; }
+.deal-price { display: flex; gap: 12px; align-items: baseline; margin-top: 6px; }
+.deal-price .big { font-size: 38px; font-weight: 900; line-height: 1; }
+.deal-price .strike { font-size: 20px; color: #FCDCDE; text-decoration: line-through; font-weight: 700; }
+.deal-price .off { color: #FFD966; font-size: 19px; font-weight: 900; }
+.deal-cta {
+  background: #fff;
+  color: var(--brand);
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.7px;
+}
+
+/* ---------- Feature rail ---------- */
+.rail {
+  padding: 18px 0 6px;
+  display: flex;
+  gap: 14px;
+  overflow: hidden;
+  padding-left: 24px;
+}
+.f-card {
+  width: 240px;
+  flex: 0 0 auto;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 14px;
+  padding: 14px;
+}
+.f-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+.f-icon svg { width: 32px; height: 32px; color: #fff; }
+.f-title { margin-top: 14px; font-size: 20px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+.f-cap   { margin-top: 2px; font-size: 16px; color: var(--ink-2); line-height: 1.3; }
+.f-tag   {
+  margin-top: 10px;
+  background: var(--green);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* ---------- Bottom nav ---------- */
+.bnav {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  height: 108px;
+  background: #fff;
+  border-top: 1px solid rgba(0,0,0,.08);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.6fr 1fr 1fr;
+  align-items: center;
+  border-bottom-left-radius: 48px;
+  border-bottom-right-radius: 48px;
+  padding: 0 10px;
+  box-shadow: 0 -10px 24px rgba(0,0,0,.05);
+}
+.bnav .b { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--ink-3); font-size: 15px; font-weight: 700; }
+.bnav .b svg { width: 26px; height: 26px; }
+.bnav .b.active { color: var(--brand); }
+.bnav .scan {
+  width: 86px;
+  height: 86px;
+  border-radius: 999px;
+  background: linear-gradient(140deg, #F26066, #B71218);
+  color: #fff;
+  box-shadow: 0 10px 18px rgba(229,30,37,.45);
+  display: grid;
+  place-items: center;
+  margin: -34px auto 0;
+}
+.bnav .scan svg { width: 36px; height: 36px; }
+
+/* ---------- Generic utilities ---------- */
+.sep { height: 10px; background: var(--surface); }
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.pill.green { background: rgba(16,185,129,.15); color: var(--green); }
+.pill.red   { background: rgba(239,68,68,.15); color: var(--red); }
+
+/* ---------- Attribution ribbon at very bottom of captions ---------- */
+.ribbon {
+  position: absolute;
+  top: 290px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,.18);
+  color: #fff;
+  font-size: 18px;
+  letter-spacing: 1.8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+}

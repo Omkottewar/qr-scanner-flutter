@@ -1,0 +1,96 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Fold portrait (10:16)</title>
+<style>
+  :root { --brand:#E51E25; --brand-d:#B71218; --amber:#FFB547; --ink:#0B0F1C; }
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body { margin:0; padding:0; width:1200px; height:1920px; overflow:hidden; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    color:#fff;
+    background:
+      radial-gradient(55% 55% at 50% 0%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 60%),
+      radial-gradient(45% 35% at 85% 95%, rgba(0,0,0,.32) 0%, rgba(0,0,0,0) 70%),
+      linear-gradient(140deg, #F26066 0%, #E51E25 50%, #B71218 100%);
+  }
+  .page { width:1200px; height:1920px; padding:72px 80px 0; display:flex; flex-direction:column; align-items:stretch; }
+  .caption { text-align:center; padding:0 24px; }
+  .kicker { display:inline-block; padding:10px 22px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); border-radius:999px; font-size:22px; letter-spacing:3px; font-weight:800; color:#FFE9A6; text-transform:uppercase; }
+  .headline { margin:28px 0 14px; font-size:96px; line-height:1.02; letter-spacing:-2px; font-weight:900; color:#fff; text-shadow:0 6px 24px rgba(0,0,0,.18); }
+  .sub { font-size:32px; line-height:1.35; font-weight:500; color:rgba(255,255,255,.92); }
+
+  .product { flex:1; display:flex; align-items:center; justify-content:center; padding-bottom:40px; }
+  .sticker {
+    width:620px; background:#fff; border-radius:28px; overflow:hidden;
+    box-shadow:0 50px 100px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.1) inset;
+    transform:rotate(-3deg);
+  }
+  .st-head { background:linear-gradient(180deg,#F26066,#E51E25,#8E0E13); color:#fff; text-align:center; padding:28px 12px; }
+  .st-head .big { font-size:62px; font-weight:900; letter-spacing:-1.4px; line-height:1; }
+  .st-head .sm  { font-size:22px; font-weight:700; letter-spacing:4px; margin-top:10px; }
+  .st-body { padding:34px 22px 18px; display:flex; flex-direction:column; align-items:center; gap:14px; color:#0B0F1C; }
+  .vehicle { font-family:'Courier New', monospace; font-weight:900; color:#E51E25; font-size:36px; letter-spacing:3px; }
+  .qr-wrap { position:relative; width:360px; height:360px; display:grid; place-items:center; }
+  .qr-wrap svg { width:300px; height:300px; }
+  .bracket { position:absolute; width:46px; height:46px; }
+  .bl { top:0; left:0; border-top:4px solid #0B0F1C; border-left:4px solid #0B0F1C; }
+  .br { top:0; right:0; border-top:4px solid #0B0F1C; border-right:4px solid #0B0F1C; }
+  .bbl { bottom:0; left:0; border-bottom:4px solid #0B0F1C; border-left:4px solid #0B0F1C; }
+  .bbr { bottom:0; right:0; border-bottom:4px solid #0B0F1C; border-right:4px solid #0B0F1C; }
+  .digits { font-family:'Courier New', monospace; font-weight:900; color:#E51E25; font-size:52px; letter-spacing:5px; margin-top:6px; }
+  .be { font-weight:900; font-size:72px; letter-spacing:4px; margin-top:6px; }
+  .url { font-size:20px; font-weight:600; }
+  .st-foot { background:linear-gradient(180deg,#E51E25,#8E0E13); color:#fff; padding:20px 12px; display:flex; justify-content:center; gap:16px; font-size:18px; font-weight:900; letter-spacing:2px; }
+  .cross { position:absolute; width:90px; height:90px; }
+  .cross::before, .cross::after { content:""; position:absolute; background:#E51E25; border-radius:6px; }
+  .cross::before { top:50%; left:0; right:0; height:22px; transform:translateY(-50%); }
+  .cross::after  { left:50%; top:0; bottom:0; width:22px; transform:translateX(-50%); }
+  .cross-l { left:-40px; top:50%; transform:translateY(-50%); }
+  .cross-r { right:-40px; top:50%; transform:translateY(-50%); }
+</style>
+<body>
+<div class="page">
+  <div class="caption">
+    <span class="kicker">EMERGENCY QR · BE NAYAK</span>
+    <div class="headline">Rescue in<br>10 seconds</div>
+    <div class="sub">Your QR speaks when you can't.</div>
+  </div>
+  <div class="product">
+    <div class="sticker">
+      <div class="st-head">
+        <div class="big">QR 4 EMERGENCY</div>
+        <div class="sm">SCAN TO CALL OWNER</div>
+      </div>
+      <div class="st-body" style="position:relative;">
+        <div class="cross cross-l"></div>
+        <div class="cross cross-r"></div>
+        <div class="vehicle">MH 12 AB 1234</div>
+        <div class="qr-wrap">
+          <div class="bracket bl"></div>
+          <div class="bracket br"></div>
+          <div class="bracket bbl"></div>
+          <div class="bracket bbr"></div>
+          <svg viewBox="0 0 21 21" shape-rendering="crispEdges">
+            <rect width="21" height="21" fill="#fff"/>
+            <g fill="#0B0F1C">
+              <rect x="0" y="0" width="7" height="7"/><rect x="1" y="1" width="5" height="5" fill="#fff"/><rect x="2" y="2" width="3" height="3"/>
+              <rect x="14" y="0" width="7" height="7"/><rect x="15" y="1" width="5" height="5" fill="#fff"/><rect x="16" y="2" width="3" height="3"/>
+              <rect x="0" y="14" width="7" height="7"/><rect x="1" y="15" width="5" height="5" fill="#fff"/><rect x="2" y="16" width="3" height="3"/>
+              <rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="2"/><rect x="12" y="3" width="1" height="1"/>
+              <rect x="8" y="5" width="2" height="1"/><rect x="11" y="4" width="1" height="2"/><rect x="13" y="5" width="1" height="1"/>
+              <rect x="2" y="8" width="1" height="1"/><rect x="4" y="8" width="2" height="2"/><rect x="7" y="9" width="2" height="1"/><rect x="10" y="8" width="1" height="2"/><rect x="12" y="8" width="2" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="17" y="8" width="2" height="2"/>
+              <rect x="1" y="11" width="1" height="2"/><rect x="3" y="11" width="2" height="1"/><rect x="6" y="11" width="1" height="2"/><rect x="8" y="11" width="2" height="2"/><rect x="11" y="12" width="2" height="1"/><rect x="14" y="11" width="1" height="2"/><rect x="16" y="11" width="2" height="1"/><rect x="19" y="11" width="1" height="2"/>
+              <rect x="9" y="14" width="1" height="2"/><rect x="11" y="14" width="2" height="1"/><rect x="14" y="14" width="1" height="2"/><rect x="16" y="15" width="1" height="2"/><rect x="18" y="14" width="2" height="2"/>
+              <rect x="8" y="17" width="2" height="1"/><rect x="11" y="17" width="1" height="2"/><rect x="13" y="18" width="2" height="1"/><rect x="16" y="18" width="1" height="2"/><rect x="18" y="17" width="2" height="2"/>
+            </g>
+          </svg>
+        </div>
+        <div class="digits">00 1234</div>
+        <div class="be">BE NAYAK</div>
+        <div class="url">qr4emergency.com</div>
+      </div>
+      <div class="st-foot">ACCIDENT · TRACKING · NO PARKING</div>
+    </div>
+  </div>
+</div>
+</body>

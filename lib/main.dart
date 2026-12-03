@@ -72,7 +72,9 @@ class _EmergencyAlertAppState extends State<EmergencyAlertApp> {
   }
 
   Future<void> _boot() async {
-    const appVersion = '1.0.5'; // Current mobile app version
+    // Sent to /api/app/version-check. Keep in sync with `version:` in
+    // pubspec.yaml (the part before the +) on every Play Store release.
+    const appVersion = '1.0.6';
 
     // Fire version-check, token read, biometric pref read, and (if
     // we had a token on disk) session validation IN PARALLEL. Previously
